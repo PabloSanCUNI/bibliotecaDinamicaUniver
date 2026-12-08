@@ -3,15 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Libros de Humanidades</title>
+    <title>Ciencias Sociales y Humanidades | Biblioteca Virtual UNIVER</title>
+    <link rel="icon" type="image/png" href="../assets/images/emblema-univer-claro.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body data-categoria="Humanidades">
 
-    <div class="swiper mySwiper">
-        <div class="swiper-wrapper" id="swiper-contenedor-libros"></div>
-    </div>
+    <header class="category-hero">
+        <div class="container">
+            <div class="category-hero-card">
+                <div class="category-hero-text">
+                    <div class="category-top-row">
+                        <a href="../index.html" class="banner-logo" aria-label="Biblioteca Virtual UNIVER - Inicio">
+                            <img src="../assets/images/logo-univer-horizontal.png" alt="Biblioteca Virtual UNIVER">
+                        </a>
+                        <a href="../index.html#lista-1" class="breadcrumb-link">
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a Categorías
+                        </a>
+                    </div>
+                    <h1>Ciencias Sociales y Humanidades</h1>
+                    <div class="hero-divider" aria-hidden="true"></div>
+                    <p>Explora los títulos especializados de Ciencias Sociales y Humanidades disponibles en la Biblioteca Virtual UNIVER.</p>
+
+                    <div class="banner-search" aria-label="Buscador de libros de Humanidades">
+                        <div class="banner-search-top">
+                            <label for="buscador-libros" class="search-label">Filtrar títulos de Humanidades</label>
+                            <span id="contador-libros" class="search-status"></span>
+                        </div>
+                        <form id="form-busqueda-categoria" class="search-form" role="search">
+                            <div class="search-input-wrap">
+                                <input type="search" id="buscador-libros" placeholder="Buscar por título, autor o subcategoría..." autocomplete="off">
+                            </div>
+                            <button type="submit" class="btn-primary">Buscar</button>
+                            <button type="button" id="btn-limpiar-categoria" class="btn-outline" style="display: none;">Limpiar</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="category-hero-visual">
+                    <img src="../assets/images/emblema-univer-claro.png" alt="Emblema UNIVER">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="catalog-section">
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper" id="swiper-contenedor-libros"></div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="../assets/images/emblema-univer-oscuro.png" alt="Emblema UNIVER" class="footer-emblem">
+                    <div>
+                        <h3>Biblioteca Virtual UNIVER</h3>
+                        <p>Repositorio académico digital para estudiantes y docentes de la Universidad UNIVER.</p>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Áreas Académicas</h4>
+                    <ul>
+                        <li><a href="../Ingenieria/ingenieria.html">Ingeniería</a></li>
+                        <li><a href="../Humanidades/humanidades.html">Ciencias Sociales y Humanidades</a></li>
+                        <li><a href="../Salud/salud.html">Ciencias de la Salud</a></li>
+                        <li><a href="../Artes/Artes.html">Artes</a></li>
+                        <li><a href="../cienciasNaturales/cNaturales.html">Ciencias Exactas y Naturales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Accesos Rápidos</h4>
+                    <ul>
+                        <li><a href="../index.html">Inicio</a></li>
+                        <li><a href="../index.html#lista-1">Categorías</a></li>
+                        <li><a href="../index.html#panel-admin">Panel de Administración</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; Universidad <strong>UNIVER</strong> &mdash; Biblioteca Virtual.</span>
+                <span>Acervo Digital Institucional</span>
+            </div>
+        </div>
+    </footer>
 
     <script src="../assets/js/dinamicoCarrusel.js"></script>
 </body>

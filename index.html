@@ -4,178 +4,224 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biblioteca Virtual Univer</title>
+    <title>Biblioteca Virtual UNIVER</title>
+    <link rel="icon" type="image/png" href="assets/images/emblema-univer-claro.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
     <header class="header">
+        <div class="hero-section">
+            <div class="container">
+                <div class="header-content">
+                    <div class="header-txt">
+                        <a href="index.html" class="banner-logo" aria-label="Biblioteca Virtual UNIVER">
+                            <img src="assets/images/logo-univer-horizontal.png" alt="Biblioteca Virtual UNIVER">
+                        </a>
+                        <h1>Bienvenido</h1>
+                        <div class="hero-divider" aria-hidden="true"></div>
+                        <p>Consulta libros, guías y recursos especializados de todas nuestras áreas académicas.</p>
 
-       <div class="menu container"> 
-             <a href="#" class="logo">Biblioteca Univer</a>
-             <input type="checkbox" id="menu" />
-             <label for="menu"></label>
-            <nav class="navbar">
-                <ul>
-                    <li><a href="index.html">Inicio</a></li>
-                </ul>
-            </nav>
-         </div>
-
-         <div class="header-content container">
-             <div class="header-img">
-                <img src="assets/images/banner.jpeg" alt="">
-             </div>  
-             <div class="header-txt">
-                    <h1>Bienvenido</h1>
-                    <p>Biblioteca Virtual Univer</p>
-             </div>
-         </div>
+                        <div class="banner-search" aria-label="Buscador del catálogo">
+                            <div class="banner-search-top">
+                                <label for="buscador-inicio" class="search-label">Busca por título, autor, categoría o subcategoría</label>
+                            </div>
+                            <form id="form-busqueda-inicio" class="search-form" role="search">
+                                <div class="search-input-wrap">
+                                    <input
+                                        type="search"
+                                        id="buscador-inicio"
+                                        placeholder="Ej: Anatomía, Ingeniería Civil, Fotografía, Humanidades..."
+                                        autocomplete="off"
+                                    >
+                                </div>
+                                <button type="submit" class="btn-primary">Buscar</button>
+                                <button type="button" id="btn-limpiar-busqueda" class="btn-outline" style="display: none;">Limpiar</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="header-img">
+                        <div class="hero-emblem-frame">
+                            <img src="assets/images/emblema-univer-claro.png" alt="Emblema institucional Biblioteca Virtual UNIVER">
+                        </div>
+                        <span class="hero-badge-caption">Excelencia Académica</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <main class="products-container" id="lista-1">
-
-        <h2>Categorias</h2>
-
-        <div class="product-content">
-
-            <div class="product">
-                <img src="assets/images/inge.png">
-                <div class="product-txt">
-                    <h3>Ingenieria</h3>
-                    <p>Los mejores libros de ingenieria a tu disposicion</p>
-                    <a href="./Ingenieria/ingenieria.html" class="agregar-carrito btn-2" data-id="1">Ingresar</a>
-                </div>
+    <section id="resultados-busqueda" class="search-results-section" style="display: none;">
+        <div class="container">
+            <div class="search-results-header">
+                <h3>Resultados en el Catálogo</h3>
+                <span id="estado-busqueda" class="search-status"></span>
             </div>
-
-            <div class="product">
-                <img src="assets/images/cienciash.png">
-                <div class="product-txt">
-                    <h3>Ciencias Sociales y Humanidades</h3>
-                    <p>Los mejores libros de Ciencias Sociales y Humanidades a tu disposicion</p>                   
-                    <a href="./Humanidades/humanidades.html" class="agregar-carrito btn-2" data-id="2">Ingresar</a>
-                </div>
-            </div>
-            
-            <div class="product">
-                <img src="assets/images/salud.png">
-                <div class="product-txt">
-                    <h3>Ciencias de la Salud</h3>
-                    <p>Los mejores libros de Ciencias de la Salud a tu disposicion</p>                   
-                    <a href="./Salud/salud.html" class="agregar-carrito btn-2" data-id="3">Ingresar</a>
-                </div>
-            </div>
-
-            <div class="product">
-                <img src="assets/images/arte.png">
-                <div class="product-txt">
-                    <h3>Artes</h3>
-                    <p>Los mejores libros de Arte a tu disposicion</p>                   
-                    <a href="./Artes/Artes.html" class="agregar-carrito btn-2" data-id="4">Ingresar</a>
-                </div>
-            </div>
-
-            <div class="product">
-                <img src="assets/images/naturales.png">
-                <div class="product-txt">
-                    <h3>Ciencias Exactas y Naturales</h3>
-                    <p>Los mejores libros de Ciencias Exactas y Naturales a tu disposicion</p>                    
-                    <a href="./cienciasNaturales/cNaturales.html" class="agregar-carrito btn-2" data-id="5">Ingresar</a>
-                </div>
-            </div>
-
+            <div id="grid-resultados-busqueda"></div>
         </div>
-
-    </main>
-
-    <section class="admin-container container">
-    <h2>Panel de Administración</h2>
-    <p>Agrega nuevos títulos al catálogo de la biblioteca</p>
-
-    <form id="formNuevoLibro" class="admin-form">
-        <div class="form-group">
-            <label for="categoria">Categoría Principal:</label>
-            <select id="categoria" required>
-                <option value="" disabled selected>Selecciona una materia...</option>
-                <option value="Arte">Arte</option>
-                <option value="Humanidades">Humanidades</option>
-                <option value="Ingeniería">Ingeniería</option>
-                <option value="Salud">Salud</option>
-                <option value="Ciencias Naturales">Ciencias Naturales</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label for="subcategoria">Subcategoría (Ej: Ingeniería Civil):</label>
-            <input type="text" id="subcategoria" placeholder="Ej: Medicina Interna, Fotografía" required>
-        </div>
-
-        <div class="form-group">
-            <label for="titulo">Título del Libro:</label>
-            <input type="text" id="titulo" placeholder="Ej: Anatomía Humana I" required>
-        </div>
-
-        <div class="form-group">
-            <label for="autor">Autor(es):</label>
-            <input type="text" id="autor" placeholder="Ej: Oscar Plaza Diez" required>
-        </div>
-
-        <div class="form-group">
-            <label for="imagen">Archivo de Portada (Imagen):</label>
-            <input type="file" id="imagen" accept="image/*">
-        </div>
-
-        <div class="form-group">
-            <label for="libro">Archivo del Libro (PDF):</label>
-            <input type="file" id="libro" accept=".pdf" required>
-        </div>
-
-        <button type="submit" class="btn-2">Guardar Libro</button>
-    </form>
     </section>
 
-    <!--<section class="icons container">
+    <main class="products-container" id="lista-1">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Categorías</h2>
+                <p>Selecciona un área de conocimiento para explorar el catálogo digital disponible.</p>
+            </div>
 
-        <div class="icon-1">
-            <div class="icon-img">
-                <img src="assets/images/soporte.png" alt="">
+            <div class="product-content" id="grid-categorias">
+
+                <article class="product" data-keywords="ingenieria ingenierias civil sistemas mecanica industrial">
+                    <div class="product-media">
+                        <img src="assets/images/inge.png" alt="Categoría Ingeniería">
+                    </div>
+                    <div class="product-txt">
+                        <h3>Ingeniería</h3>
+                        <p>Los mejores libros de ingeniería a tu disposición.</p>
+                        <a href="./Ingenieria/ingenieria.html" class="agregar-carrito btn-2" data-id="1">Ingresar</a>
+                    </div>
+                </article>
+
+                <article class="product" data-keywords="ciencias sociales humanidades historia filosofia derecho psicologia educacion">
+                    <div class="product-media">
+                        <img src="assets/images/cienciash.png" alt="Categoría Ciencias Sociales y Humanidades">
+                    </div>
+                    <div class="product-txt">
+                        <h3>Ciencias Sociales y Humanidades</h3>
+                        <p>Los mejores libros de Ciencias Sociales y Humanidades a tu disposición.</p>
+                        <a href="./Humanidades/humanidades.html" class="agregar-carrito btn-2" data-id="2">Ingresar</a>
+                    </div>
+                </article>
+
+                <article class="product" data-keywords="ciencias de la salud medicina anatomia enfermeria fisiopatologia diagnostico">
+                    <div class="product-media">
+                        <img src="assets/images/salud.png" alt="Categoría Ciencias de la Salud">
+                    </div>
+                    <div class="product-txt">
+                        <h3>Ciencias de la Salud</h3>
+                        <p>Los mejores libros de Ciencias de la Salud a tu disposición.</p>
+                        <a href="./Salud/salud.html" class="agregar-carrito btn-2" data-id="3">Ingresar</a>
+                    </div>
+                </article>
+
+                <article class="product" data-keywords="artes arte diseno fotografia musica cultura pintura">
+                    <div class="product-media">
+                        <img src="assets/images/arte.png" alt="Categoría Artes">
+                    </div>
+                    <div class="product-txt">
+                        <h3>Artes</h3>
+                        <p>Los mejores libros de Arte a tu disposición.</p>
+                        <a href="./Artes/Artes.html" class="agregar-carrito btn-2" data-id="4">Ingresar</a>
+                    </div>
+                </article>
+
+                <article class="product" data-keywords="ciencias exactas naturales biologia quimica fisica geologia matematicas">
+                    <div class="product-media">
+                        <img src="assets/images/naturales.png" alt="Categoría Ciencias Exactas y Naturales">
+                    </div>
+                    <div class="product-txt">
+                        <h3>Ciencias Exactas y Naturales</h3>
+                        <p>Los mejores libros de Ciencias Exactas y Naturales a tu disposición.</p>
+                        <a href="./cienciasNaturales/cNaturales.html" class="agregar-carrito btn-2" data-id="5">Ingresar</a>
+                    </div>
+                </article>
 
             </div>
-        <div class="icon-txt">
-            <h3>Soporte Técnico</h3>
-            <p>              
-            </p>
         </div>
+    </main>
 
-        </div>
+    <section class="admin-section" id="panel-admin">
+        <div class="container">
+            <div class="admin-container">
+                <h2>Panel de Administración</h2>
+                <p>Agrega nuevos títulos al catálogo de la biblioteca</p>
 
-         <div class="icon-1">
-            <div class="icon-img">
-                <img src="assets/images/tutorial.png" alt="">
+                <form id="formNuevoLibro" class="admin-form">
+                    <div class="form-group">
+                        <label for="categoria">Categoría Principal:</label>
+                        <select id="categoria" required>
+                            <option value="" disabled selected>Selecciona una materia...</option>
+                            <option value="Arte">Arte</option>
+                            <option value="Humanidades">Humanidades</option>
+                            <option value="Ingeniería">Ingeniería</option>
+                            <option value="Salud">Salud</option>
+                            <option value="Ciencias Naturales">Ciencias Naturales</option>
+                        </select>
+                    </div>
 
+                    <div class="form-group">
+                        <label for="subcategoria">Subcategoría (Ej: Ingeniería Civil):</label>
+                        <input type="text" id="subcategoria" placeholder="Ej: Medicina Interna, Fotografía" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="titulo">Título del Libro:</label>
+                        <input type="text" id="titulo" placeholder="Ej: Anatomía Humana I" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="autor">Autor(es):</label>
+                        <input type="text" id="autor" placeholder="Ej: Oscar Plaza Diez" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imagen">Archivo de Portada (Imagen):</label>
+                        <input type="file" id="imagen" accept="image/*">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="libro">Archivo del Libro (PDF):</label>
+                        <input type="file" id="libro" accept=".pdf" required>
+                    </div>
+
+                    <button type="submit" class="btn-2">Guardar Libro</button>
+                </form>
             </div>
-        <div class="icon-txt">
-            <h3>Tutoriales</h3>
-            <p>
-            </p>
         </div>
+    </section>
 
-        </div>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="assets/images/emblema-univer-oscuro.png" alt="Emblema UNIVER" class="footer-emblem">
+                    <div>
+                        <h3>Biblioteca Virtual UNIVER</h3>
+                        <p>Repositorio académico digital para estudiantes y docentes de la Universidad UNIVER.</p>
+                    </div>
+                </div>
 
-         <div class="icon-1">
-            <div class="icon-img">
-                <img src="assets/images/ubicacion.png" alt="">
+                <div class="footer-col">
+                    <h4>Áreas Académicas</h4>
+                    <ul>
+                        <li><a href="./Ingenieria/ingenieria.html">Ingeniería</a></li>
+                        <li><a href="./Humanidades/humanidades.html">Ciencias Sociales y Humanidades</a></li>
+                        <li><a href="./Salud/salud.html">Ciencias de la Salud</a></li>
+                        <li><a href="./Artes/Artes.html">Artes</a></li>
+                        <li><a href="./cienciasNaturales/cNaturales.html">Ciencias Exactas y Naturales</a></li>
+                    </ul>
+                </div>
 
+                <div class="footer-col">
+                    <h4>Accesos Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="#lista-1">Categorías</a></li>
+                        <li><a href="#panel-admin">Panel de Administración</a></li>
+                    </ul>
+                </div>
             </div>
-        <div class="icon-txt">
-            <h3>Ubicaciones</h3>
-            <p>
-            </p>
-        </div>
 
+            <div class="footer-bottom">
+                <span>&copy; Universidad <strong>UNIVER</strong> &mdash; Biblioteca Virtual.</span>
+                <span>Acervo Digital Institucional</span>
+            </div>
         </div>
+    </footer>
 
-    </section>-->
-   <script src="assets/js/admin.js"></script>
+    <script src="assets/js/admin.js"></script>
+    <script src="assets/js/buscador.js"></script>
 </body>
 </html>
